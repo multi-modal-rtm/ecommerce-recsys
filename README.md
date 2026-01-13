@@ -1,60 +1,82 @@
-E-Commerce Recommendation System
+E-Commerce Tavsiya Tizimi (Recommendation System)
 
-This project is a real-world recommendation system based on e-commerce transaction data (Implicit Feedback). It utilizes FastAPI for the backend, Redis for caching, and the Implicit (ALS) library for the machine learning model.
+Ushbu loyiha haqiqiy internet do‘kon ma’lumotlari asosida ishlovchi sun’iy intellekt tizimidir. Tizim foydalanuvchilarning xarid tarixi (Implicit Feedback) asosida ularga mos mahsulotlarni tavsiya qiladi.
 
-1. Setup
+Texnologiyalar: FastAPI (Backend), Streamlit (Frontend), Redis (Kesh), Implicit ALS (Machine Learning).
 
-Clone the project and create a virtual environment:
+1. O‘rnatish
 
-# Windows
+Loyihani kompyuteringizga yuklab oling va virtual muhit yarating:
+
+Windows uchun:
+
+# Loyihani klonlash
+git clone [https://github.com/multi-modal-rtm/ecommerce-recsys.git](https://github.com/multi-modal-rtm/ecommerce-recsys.git)
+cd ecommerce-recsys
+
+# Virtual muhit yaratish
 python -m venv venv
+
+# Muhitni faollashtirish
 venv\Scripts\activate
 
-# Mac/Linux
+
+Mac/Linux uchun:
+
 python3 -m venv venv
 source venv/bin/activate
 
 
-Install dependencies:
+Kutubxonalarni o‘rnatish:
 
 pip install -r requirements.txt
 
 
-2. Data Preparation
+2. Ma’lumotlarni tayyorlash
 
-Download Dataset:
-Download the Online Retail II dataset (Excel format) and rename it/ensure it is named online_retail_II.xlsx.
+Datasetni yuklash:
+UCI Machine Learning Repository saytidan online_retail_II.xlsx faylini yuklab oling.
 
-Place File:
-Move the file to data/raw/online_retail_II.xlsx (create the folders if they don't exist).
+Faylni joylashtirish:
+Faylni data/raw/ papkasiga joylashtiring. (Agar papka bo‘lmasa, o‘zingiz yarating).
 
-Run Preprocessing:
+Qayta ishlash (Preprocessing):
+Ma’lumotlarni tozalash va modelga tayyorlash uchun quyidagi buyruqni bering:
 
 python src/preprocessing.py
 
 
-This will create processed matrices in data/processed/.
+Natija: data/processed/ papkasida matritsalar paydo bo‘ladi.
 
-3. Train Model
+3. Modelni o‘qitish
 
-Train the ALS (Alternating Least Squares) model:
+ALS (Alternating Least Squares) algoritmini o‘qitish uchun:
 
 python src/train.py
 
 
-This saves the trained model to models/als_model.pkl.
+Natija: models/als_model.pkl fayli yaratiladi.
 
-4. Run API
+4. Loyihani ishga tushirish
 
-Start the web server (ensure Redis is running locally):
+Loyiha to‘liq ishlashi uchun ikkita terminal ochishingiz kerak.
+
+Terminal 1: Backend (API)
+Serverni ishga tushirish (Redis dasturi kompyuteringizda yonib turganiga ishonch hosil qiling, bo'lmasa keshsiz ishlayveradi):
 
 uvicorn src.app:app --reload
 
 
-API Endpoints
+Terminal 2: Frontend (Dashboard)
+Foydalanuvchi interfeysini ochish:
 
-GET /: System Status.
+streamlit run src/dashboard.py
 
-GET /recommend/{user_id}: Get personalized recommendations for a user (by internal ID).
 
-GET /similar/{item_id}: Get items similar to a specific product (Cross-selling).
+API Endpoints (Tizim imkoniyatlari)
+
+GET /: Tizim holatini tekshirish.
+
+GET /recommend/{user_id}: Foydalanuvchiga shaxsiy tavsiyalar berish.
+
+GET /similar/{item_id}: Biror mahsulotga o‘xshash tovarlarni topish (Cross-selling).
