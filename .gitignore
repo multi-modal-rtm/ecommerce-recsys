@@ -1,0 +1,25 @@
+# Virtual Environment
+
+venv/
+.env
+
+# Python cache
+
+pycache/
+*.pyc
+
+# Data (Too large for GitHub)
+
+data/raw/
+data/processed/
+*.xlsx
+
+# Models (Can be large, better to regenerate)
+
+models/
+*.pkl
+
+# IDE settings
+
+.vscode/
+.idea/
